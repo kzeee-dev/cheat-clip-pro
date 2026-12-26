@@ -19,15 +19,11 @@ Fitur yang tersedia dapat berubah mengikuti versi aplikasi.
 
 Frontend Android didistribusikan sebagai APK, sedangkan backend dipasang sendiri oleh setiap pengguna. APK saat ini mengakses backend lokal pada port **8000**, sehingga backend harus aktif di perangkat yang sama.
 
-**Panduan lengkap instalasi mandiri:** [docs/INSTALLATION.md](docs/INSTALLATION.md)
+- **[Unduh CCP Redesign APK](https://github.com/kzeee-dev/cheat-clip-pro/releases/download/ccp-redesign-2026-12-26/CCP-Redesign.apk)**
+- **[Buka halaman GitHub Releases](https://github.com/kzeee-dev/cheat-clip-pro/releases)**
+- **[Baca panduan lengkap instalasi dan menjalankan server](docs/INSTALLATION.md)**
 
-Panduan tersebut mencakup:
-- Unduh dan pasang APK Android.
-- Instal Termux, Ubuntu (proot-distro), Node.js di Ubuntu, Python, FFmpeg, dan dependency backend.
-- Siapkan virtual environment dan jalankan FastAPI.
-- Troubleshooting koneksi APK ke backend lokal.
-
-APK untuk distribusi jangka panjang akan tersedia pada halaman [GitHub Releases](https://github.com/kzeee-dev/cheat-clip-pro/releases) setelah file APK rilis dilampirkan.
+Panduan instalasi mencakup persiapan Termux + Ubuntu PRoot, pemasangan dependency backend, perintah start/status/logs/stop, pemeriksaan koneksi, dan troubleshooting.
 
 ## Instalasi untuk Windows / macOS / Linux
 
@@ -59,7 +55,7 @@ Buat virtual environment Python dan install dependency backend.
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\Activate.ps1
+.venv\\Scripts\\Activate.ps1
 python -m pip install -r backend/requirements.txt
 ```
 
