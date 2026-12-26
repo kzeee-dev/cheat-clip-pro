@@ -2,7 +2,7 @@
 
 Panduan ini memisahkan **frontend Android (APK)** dan **backend Python**. APK adalah aplikasi yang dipakai sehari-hari. Backend dipasang dan dijalankan sendiri oleh setiap pengguna di perangkat Android melalui Termux + Ubuntu, atau di komputer Ubuntu/Linux.
 
-> **Penting:** APK pada konfigurasi proyek ini mengakses backend lokal di `http://127.0.0.1:8000` / `http://localhost:8000`. Karena itu backend harus aktif pada perangkat yang sama dengan APK. Memasang APK saja belum cukup.
+> **Penting:** build APK ini memakai konfigurasi Capacitor dengan skema HTTP dan diarahkan ke backend lokal. Backend harus aktif pada perangkat yang sama dengan APK. Memasang APK saja belum cukup.
 
 ## 1. Unduh dan pasang frontend Android
 
@@ -21,7 +21,7 @@ Pasang Termux dari F-Droid atau repositori GitHub resmi Termux. Buka Termux, lal
 
 ```bash
 pkg update && pkg upgrade -y
-pkg install git nodejs-lts proot-distro curl -y
+pkg install git proot-distro curl -y
 ```
 
 ### B. Pasang Ubuntu di Termux
@@ -37,7 +37,7 @@ Jalankan dari prompt Ubuntu:
 
 ```bash
 apt update
-apt install -y git python3 python3-pip python3-venv python3-dev build-essential ffmpeg
+apt install -y git nodejs npm python3 python3-pip python3-venv python3-dev build-essential ffmpeg
 exit
 ```
 
@@ -58,10 +58,10 @@ Jika folder repository sudah ada, jangan clone ulang. Masuk saja ke folder terse
 Jalankan dari Termux:
 
 ```bash
-proot-distro login ubuntu -- bash -lc 'cd /data/data/com.termux/files/home/cheat-clip-pro && python3 -m venv .venv && .venv/bin/python -m pip install --upgrade pip setuptools wheel && .venv/bin/python -m pip install -r backend/requirements.txt'
+proot-distro login ubuntu -- bash -lc 'cd /root/cheat-clip-pro && python3 -m venv .venv && .venv/bin/python -m pip install --upgrade pip setuptools wheel && .venv/bin/python -m pip install -r backend/requirements.txt'
 ```
 
-Jika repository berada di lokasi selain `/data/data/com.termux/files/home/cheat-clip-pro`, sesuaikan path tersebut dengan lokasi sebenarnya.
+Jika nama folder clone berbeda, sesuaikan path `/root/cheat-clip-pro`.
 
 **Dependency backend yang dipasang dari file requirements:**
 
@@ -83,7 +83,7 @@ cd ~/cheat-clip-pro
 bash start.sh
 ```
 
-Skrip akan menjalankan backend melalui Ubuntu. Tunggu sampai server aktif pada port `8000`. Biarkan Termux tetap berjalan selama aplikasi digunakan.
+Skrip akan menjalankan launcher Node.js dan backend Python melalui Ubuntu. Tunggu sampai server aktif pada port `8000`. Biarkan Termux tetap berjalan selama aplikasi digunakan.
 
 Periksa backend dari sesi Termux lain:
 
@@ -100,8 +100,8 @@ Untuk menghentikan backend, kembali ke sesi Termux yang menjalankan server lalu 
 ### Kebutuhan
 
 - Git
+- Node.js dan npm
 - Python 3 dan venv (Python 3.10+; gunakan versi yang kompatibel dengan dependency)
-- Node.js (untuk launcher proyek)
 - FFmpeg
 - Build tools untuk paket Python yang memerlukan kompilasi
 
@@ -109,7 +109,7 @@ Contoh untuk Ubuntu:
 
 ```bash
 sudo apt update
-sudo apt install -y git curl ffmpeg python3 python3-pip python3-venv python3-dev build-essential nodejs npm
+sudo apt install -y git curl ffmpeg nodejs npm python3 python3-pip python3-venv python3-dev build-essential
 git clone https://github.com/kzeee-dev/cheat-clip-pro.git
 cd cheat-clip-pro
 python3 -m venv .venv
@@ -124,7 +124,7 @@ Jalankan backend:
 node scripts/start-backend.js
 ```
 
-Backend mendengarkan pada port `8000`. Jika ingin memakai APK Android dari perangkat lain, backend perlu dapat dijangkau melalui jaringan lokal dan konfigurasi alamat API pada APK harus mendukung alamat server tersebut. Build APK saat ini ditujukan untuk backend loopback di perangkat yang sama; jangan menganggap APK otomatis dapat terhubung ke IP komputer lain.
+Backend mendengarkan pada port `8000`. Build APK saat ini diarahkan ke backend loopback pada perangkat yang sama; jangan menganggap APK otomatis dapat terhubung ke IP komputer lain.
 
 ## 4. Cara menggunakan
 
@@ -140,7 +140,7 @@ Backend mendengarkan pada port `8000`. Jika ingin memakai APK Android dari peran
 | Gejala | Pemeriksaan |
 |---|---|
 | APK tidak tersambung | Pastikan backend hidup pada perangkat yang sama dan port 8000 aktif. |
-| `node: command not found` | Pastikan Node.js dipasang di Termux, bukan hanya Ubuntu; jalankan melalui `bash start.sh`. |
+| `node: command not found` | Pasang Node.js di Ubuntu: `apt install nodejs npm`. |
 | `python: command not found` | Pasang Python 3 di Ubuntu dengan `apt install python3 python3-venv`. |
 | `externally-managed-environment` | Buat dan gunakan virtual environment `.venv`; jangan paksa pip memasang ke Python sistem. |
 | PyTorch/OpenCV gagal dipasang | Periksa versi Python, arsitektur CPU, ruang penyimpanan, dan log pip. Jangan menghapus paket dari requirements tanpa audit fitur. |
