@@ -23,7 +23,7 @@ Frontend Android didistribusikan sebagai APK, sedangkan backend dipasang sendiri
 
 Panduan tersebut mencakup:
 - Unduh dan pasang APK Android.
-- Instal Termux, Ubuntu (proot-distro), Node.js, Python, FFmpeg, dan dependency backend.
+- Instal Termux, Ubuntu (proot-distro), Node.js di Ubuntu, Python, FFmpeg, dan dependency backend.
 - Siapkan virtual environment dan jalankan FastAPI.
 - Troubleshooting koneksi APK ke backend lokal.
 
@@ -103,7 +103,7 @@ Workflow menggunakan Node.js 22 dan Java 21 untuk membangun APK debug.
 | Masalah | Yang perlu diperiksa |
 |---|---|
 | Aplikasi tidak terhubung ke backend | Pastikan Termux dan backend masih berjalan pada port 8000. |
-| `node: command not found` | Tambahkan direktori Node.js Termux ke PATH seperti contoh di atas. |
+| `node: command not found` | Pada Android, pasang Node.js di Ubuntu PRoot dengan `apt install nodejs npm`; pada desktop, pastikan Node.js tersedia di PATH. |
 | FFmpeg tidak ditemukan | Install FFmpeg di lingkungan tempat backend dijalankan dan pastikan tersedia di PATH. |
 | Instalasi dependency gagal | Periksa versi Python, arsitektur perangkat, ruang penyimpanan, dan log pip. |
 | Download video gagal | Periksa koneksi internet, dukungan sumber video, dan konfigurasi cookies bila diperlukan. |
